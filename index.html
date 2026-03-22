@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mang Inasar – Online Food Ordering</title>
+  <meta name="description" content="Order authentic Filipino grilled favorites online from Mang Inasar!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="toast-wrap"></div>
+
+<!-- ═══════ HEADER ════════════════════════════════════════ -->
+<header class="site-header">
+  <nav class="nav-inner">
+    <div class="logo-wrap" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      <div class="logo-img" id="logo-container">
+        <!-- Replace logo.png with your actual logo -->
+        <img src="images/logo/logo.png" alt="Logo"
+             onload="this.style.display='block'"
+             onerror="this.parentElement.innerHTML='🔥'">
+      </div>
+      <div class="logo-text">Mang Inasar<span>Authentic Inasal</span></div>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="#hero" class="scroll-to">Home</a></li>
+      <li><a href="#menu" class="scroll-to">Menu</a></li>
+      <li><a href="#track" class="scroll-to">Track Order</a></li>
+      <li><a href="admin/index.html">Admin</a></li>
+    </ul>
+
+    <button class="cart-btn">🛒 Cart <span class="cart-count">0</span></button>
+  </nav>
+</header>
+
+<!-- ═══════ HERO ══════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <span class="hero-badge">🔥 Authentic Filipino Flavors</span>
+    <h1>Taste the <em>Heart</em><br>of the Grill</h1>
+    <p>From our charcoal pit to your doorstep — smoky, savory, and cooked with love. Order your favorite Inasal now!</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn btn-primary scroll-to">🍗 Order Now</a>
+      <a href="#track" class="btn btn-outline scroll-to">📦 Track My Order</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FEATURED ══════════════════════════════════════ -->
+<section id="featured-band">
+  <div class="featured-band">
+    <div class="section">
+      <div class="section-label">⭐ Top Picks</div>
+      <h2 class="section-title">Customer Favorites</h2>
+      <p class="section-sub">Our most-loved dishes, ordered again and again</p>
+      <div class="food-grid" id="featured-grid">
+        <div style="grid-column:1/-1;text-align:center;padding:40px"><div class="spinner"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ MENU ═══════════════════════════════════════════ -->
+<section id="menu">
+  <div class="section">
+    <div class="section-label">🍽️ Full Menu</div>
+    <h2 class="section-title">Our Menu</h2>
+    <p class="section-sub">Browse all our offerings — something for everyone</p>
+
+    <div class="cat-tabs" id="cat-tabs"></div>
+    <div id="menu-grid">
+      <div style="text-align:center;padding:40px"><div class="spinner"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ TRACK ORDER ════════════════════════════════════ -->
+<section id="track" class="track-section">
+  <div class="section">
+    <div class="section-label">📦 Order Status</div>
+    <h2 class="section-title">Track Your Order</h2>
+    <p class="section-sub">Enter your order number to see live status</p>
+    <div class="track-input-row">
+      <input type="text" id="track-input" class="form-control" placeholder="e.g. MI-ABC12345">
+      <button class="btn btn-primary" id="track-btn">Track</button>
+    </div>
+    <div id="track-result"></div>
+  </div>
+</section>
+
+<!-- ═══════ WHY US ════════════════════════════════════════ -->
+<section>
+  <div class="section">
+    <div class="why-grid">
+      <div class="why-card fade-in"><span class="why-icon">🔥</span><h3>Authentic Inasal</h3><p>Marinated the traditional way using a secret family blend of spices and citrus.</p></div>
+      <div class="why-card fade-in"><span class="why-icon">🛵</span><h3>Fast Delivery</h3><p>Hot and fresh to your door. We take every order seriously and aim for speed.</p></div>
+      <div class="why-card fade-in"><span class="why-icon">❤️</span><h3>Cooked with Love</h3><p>Every dish is prepared with care, fresh ingredients, and a whole lot of passion.</p></div>
+      <div class="why-card fade-in"><span class="why-icon">💳</span><h3>Easy Payment</h3><p>Pay via cash, GCash, Maya, or card — whatever is most convenient for you.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo-text">Mang Inasar</div>
+      <p>The taste of home-grilled Filipino favorites, served with pride. Experience the smoky, authentic flavors that keep our customers coming back.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Menu</h4>
+      <ul>
+        <li><a class="scroll-to" href="#menu">Inasal Classics</a></li>
+        <li><a class="scroll-to" href="#menu">Rice Meals</a></li>
+        <li><a class="scroll-to" href="#menu">Soups</a></li>
+        <li><a class="scroll-to" href="#menu">Drinks & Desserts</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a class="scroll-to" href="#track">Track Order</a></li>
+        <li><a href="admin/index.html">Admin Panel</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">📞 +63 912 345 6789</a></li>
+        <li><a href="#">✉️ hello@manginasar.com</a></li>
+        <li><a href="#">📍 Your Address Here</a></li>
+        <li><a href="#">⏰ Open: 10AM – 9PM Daily</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Mang Inasar. All rights reserved.</span>
+    <span>Made with ❤️ for Filipino food lovers</span>
+  </div>
+</footer>
+
+<!-- ═══════ CART SIDEBAR ═══════════════════════════════════ -->
+<div class="cart-overlay"></div>
+<aside class="cart-sidebar">
+  <div class="cart-head">
+    <h3>🛒 Your Order</h3>
+    <button class="cart-x">✕</button>
+  </div>
+  <div class="cart-body">
+    <div class="cart-empty-msg">
+      <span class="big-icon">🛒</span>
+      <p style="font-weight:700">Your cart is empty</p>
+      <p style="font-size:.82rem;margin-top:6px;opacity:.6">Browse the menu and add your favorites!</p>
+    </div>
+  </div>
+  <div class="cart-foot" style="display:none">
+    <div class="tot-row"><span>Subtotal</span><span class="cart-subtotal">₱0.00</span></div>
+    <div class="tot-row"><span>Delivery Fee</span><span class="cart-delivery">₱50.00</span></div>
+    <div class="tot-row grand"><span>Total</span><span class="cart-grand">₱0.00</span></div>
+    <button class="checkout-btn">Proceed to Checkout →</button>
+  </div>
+</aside>
+
+<!-- ═══════ CHECKOUT MODAL ════════════════════════════════ -->
+<div class="modal-overlay" id="checkout-modal">
+  <div class="modal">
+    <div class="modal-head"><h3>📋 Complete Your Order</h3><button class="modal-x">✕</button></div>
+    <div class="modal-body">
+
+      <div class="order-summary-box">
+        <div class="os-head">Order Summary</div>
+        <div id="co-items"></div>
+        <div class="os-totals">
+          <div class="os-row"><span>Subtotal</span><span id="co-sub">₱0.00</span></div>
+          <div class="os-row"><span>Delivery Fee</span><span id="co-del">₱50.00</span></div>
+          <div class="os-row grand"><span>Total</span><span id="co-tot">₱0.00</span></div>
+        </div>
+      </div>
+
+      <h4 style="font-size:.9rem;font-weight:800;margin-bottom:13px;color:var(--smoke)">Your Details</h4>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" id="co-name" class="form-control" placeholder="Juan dela Cruz">
+        </div>
+        <div class="form-group">
+          <label>Phone <span class="req">*</span></label>
+          <input type="tel" id="co-phone" class="form-control" placeholder="09XX XXX XXXX">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Delivery Address <span class="req">*</span></label>
+        <textarea id="co-address" class="form-control" placeholder="House #, Street, Barangay, City"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Email <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+        <input type="email" id="co-email" class="form-control" placeholder="you@email.com">
+      </div>
+      <div class="form-group">
+        <label>Delivery Notes <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+        <input type="text" id="co-notes" class="form-control" placeholder="e.g. 3rd floor, ring the bell">
+      </div>
+
+      <h4 style="font-size:.9rem;font-weight:800;margin-bottom:13px;color:var(--smoke)">Payment Method</h4>
+      <div class="pay-grid">
+        <div class="pay-opt sel" data-method="cash"><span class="pi">💵</span>Cash on Delivery</div>
+        <div class="pay-opt" data-method="gcash"><span class="pi">📱</span>GCash</div>
+        <div class="pay-opt" data-method="maya"><span class="pi">💳</span>Maya</div>
+        <div class="pay-opt" data-method="card"><span class="pi">🏦</span>Debit/Credit Card</div>
+      </div>
+
+      <button class="btn btn-primary" id="place-order-btn" style="width:100%;margin-top:22px;padding:15px;font-size:.95rem;border-radius:12px">
+        🔥 Place Order
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ SUCCESS MODAL ═════════════════════════════════ -->
+<div class="modal-overlay" id="success-modal">
+  <div class="modal">
+    <div class="modal-body">
+      <div class="success-box">
+        <span class="success-icon">🎉</span>
+        <h2 style="font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--smoke)">Order Placed!</h2>
+        <p style="color:var(--muted);margin:10px 0 4px">Your order number is:</p>
+        <div class="order-num-display" id="suc-num"></div>
+        <p style="color:var(--muted);margin-bottom:4px;font-size:.9rem">Total Amount</p>
+        <p style="font-size:1.35rem;font-weight:800;color:var(--smoke)" id="suc-total"></p>
+        <p style="font-size:.85rem;color:var(--muted);margin-top:10px;margin-bottom:22px">
+          📞 We'll call to confirm. Estimated delivery: <b>30–45 minutes</b>.
+        </p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-primary" id="track-from-success">📦 Track My Order</button>
+          <button class="btn btn-outline modal-x" style="color:var(--smoke);border-color:#ddd">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ SCRIPTS ════════════════════════════════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="js/db.js"></script>
+<script src="js/app.js"></script>
+
+<!-- Image resolver: reads base64 images from localStorage -->
+<script>
+  // After page load, resolve any base64 stored food images
+  $(function() {
+    $(document).on('load error', '.food-card-img-wrap img, .ci-img img', function() {
+      const src = $(this).attr('src') || '';
+      if (src.includes('b64_')) {
+        const key = 'mi_img_' + src.split('images/food/')[1];
+        const b64 = localStorage.getItem(key);
+        if (b64) $(this).attr('src', b64);
+      }
+    });
+  });
+</script>
+</body>
+</html>

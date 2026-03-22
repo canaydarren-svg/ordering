@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin – Mang Inasar</title>
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+<!-- ═══════ LOGIN ═══════════════════════════════════════════ -->
+<div id="admin-login" class="login-page">
+  <div class="login-card">
+    <div class="login-logo">🔥 Mang Inasar</div>
+    <div class="login-sub">Admin Panel – Staff Access Only</div>
+    <div class="login-err" id="login-err"></div>
+    <form class="lform" id="login-form">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" class="fc" id="lu" placeholder="admin" autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" class="fc" id="lp" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+    <p class="login-hint">Default: <b>admin</b> / <b>admin123</b></p>
+  </div>
+</div>
+
+<!-- ═══════ ADMIN APP ════════════════════════════════════════ -->
+<div id="admin-app" style="display:none">
+  <div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+      <div class="abrand">
+        <div class="abrand-name">🔥 Mang Inasar</div>
+        <div class="abrand-sub">Admin Panel</div>
+      </div>
+      <nav class="anav">
+        <div class="anav-section">
+          <div class="anav-label">Main</div>
+          <div class="anav-link active" data-page="dashboard"><span class="anav-icon">📊</span> Dashboard</div>
+          <div class="anav-link" data-page="orders"><span class="anav-icon">📦</span> Orders <span class="anav-badge" style="display:none">0</span></div>
+        </div>
+        <div class="anav-section">
+          <div class="anav-label">Manage</div>
+          <div class="anav-link" data-page="menu"><span class="anav-icon">🍽️</span> Menu Items</div>
+          <div class="anav-link" data-page="customers"><span class="anav-icon">👥</span> Customers</div>
+        </div>
+        <div class="anav-section">
+          <div class="anav-label">Site</div>
+          <a class="anav-link" href="../index.html" target="_blank"><span class="anav-icon">🌐</span> View Website</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="logout-link" id="logout-btn"><span>🚪</span> Logout</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <h2 id="page-title">Dashboard</h2>
+        <div class="auser">
+          <div class="avatar" id="aavatar">A</div>
+          <span id="auser-name">Admin</span>
+        </div>
+      </div>
+      <div class="admin-content">
+        <div id="main-content">
+          <div style="padding:60px;text-align:center"><div class="spinner"></div></div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+</div>
+
+<!-- ═══════ ORDER DETAIL MODAL ════════════════════════════ -->
+<div class="amodal-overlay" id="order-detail-modal">
+  <div class="amodal">
+    <div class="amodal-head"><h3>Order Details</h3><button class="mx">✕</button></div>
+    <div class="amodal-body" id="order-detail-body"></div>
+    <div class="amodal-foot"><button class="bsm secondary mx">Close</button></div>
+  </div>
+</div>
+
+<!-- ═══════ ADD/EDIT ITEM MODAL ═══════════════════════════ -->
+<div class="amodal-overlay" id="item-modal">
+  <div class="amodal">
+    <div class="amodal-head"><h3 id="imodal-title">Add Menu Item</h3><button class="mx">✕</button></div>
+    <div class="amodal-body">
+      <div class="af">
+        <input type="hidden" id="i-id">
+        <input type="hidden" id="i-img-data"><!-- stores base64 -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:13px">
+          <div class="form-group" style="grid-column:1/-1">
+            <label>Item Name *</label>
+            <input type="text" class="fc" id="i-name" placeholder="e.g. Chicken Inasal Paa">
+          </div>
+          <div class="form-group">
+            <label>Category *</label>
+            <select class="fc" id="i-cat"></select>
+          </div>
+          <div class="form-group">
+            <label>Price (₱) *</label>
+            <input type="number" class="fc" id="i-price" step="0.01" min="0" placeholder="0.00">
+          </div>
+          <div class="form-group" style="grid-column:1/-1">
+            <label>Description</label>
+            <textarea class="fc" id="i-desc" placeholder="Short description of the dish…"></textarea>
+          </div>
+          <div class="form-group" style="grid-column:1/-1">
+            <label>Food Image</label>
+            <input type="file" class="fc" id="i-image" accept="image/jpeg,image/png,image/webp,image/gif">
+            <small style="color:var(--muted);font-size:.76rem;display:block;margin-top:4px">
+              JPG, PNG or WEBP. Image will be stored in the browser.
+            </small>
+            <div class="img-preview-wrap" id="i-img-preview"></div>
+          </div>
+          <div class="form-group">
+            <div class="toggle-row">
+              <input type="checkbox" id="i-avail" checked>
+              <label for="i-avail">Available on menu</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="toggle-row">
+              <input type="checkbox" id="i-featured">
+              <label for="i-featured">Mark as Featured ⭐</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="amodal-foot">
+      <button class="bsm secondary mx">Cancel</button>
+      <button class="bsm primary" id="save-item-btn">Save Item</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ TOASTS ════════════════════════════════════════ -->
+<div class="admin-toasts"></div>
+
+<!-- ═══════ SCRIPTS ════════════════════════════════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="../js/db.js"></script>
+<script src="../js/admin.js"></script>
+
+<!-- Resolve base64 images in admin table -->
+<script>
+$(function() {
+  $(document).on('error', '.ithumb img', function() {
+    const src = $(this).attr('src') || '';
+    if (src.includes('b64_')) {
+      const key = 'mi_img_' + src.split('images/food/')[1];
+      const b64 = localStorage.getItem(key);
+      if (b64) { $(this).attr('src', b64); }
+      else { $(this).parent().html('🍽️'); }
+    }
+  });
+});
+</script>
+
+</body>
+</html>
